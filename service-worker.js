@@ -1,7 +1,9 @@
-const CACHE_NAME = "tarocchi-mondo-v1-7-audio";
+const CACHE_NAME = "tarocchi-mondo-v1-8-cornice";
 
 const CORE = [
   "./ambient-player.js",
+  "./cornice.css",
+  "./assets/cornice.svg",
   "./",
   "./index.html",
   "./mazzo.html",

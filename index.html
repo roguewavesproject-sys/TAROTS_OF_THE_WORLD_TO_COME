@@ -249,13 +249,13 @@ button:hover{border-color:var(--gold2);background:#1c1a17;transform:translateY(-
 .catalog-link{display:block;width:fit-content;margin:18px auto 0;padding:11px 20px;border:1px solid var(--gold2);border-radius:10px;color:var(--gold);text-decoration:none;text-align:center;background:#151515}.catalog-link:hover{background:#242017}
 .rw-logo{display:block;width:90px;height:90px;object-fit:contain;border-radius:50%;margin:0 auto 12px}
 </style>
-</head>
+<link rel="stylesheet" href="./cornice.css"></head>
 <body>
 <main>
 <header>
   <h1 id="deckTitle">Tarocchi del Mondo che verrà</h1>
   <div class="sub">Tarocchi del Mondo che verrà // Tarots of the World to come</div>
-</header>
+<nav class="rw-nav" aria-label="Navigazione principale"><a href="./index.html" aria-current="page">Letture</a><a href="./mazzo.html">Esplora il mazzo</a><a href="./progetto.html">Il progetto</a></nav></header>
 
 <div class="controls">
   <button id="single" class="primary">Carta singola</button>
@@ -264,9 +264,6 @@ button:hover{border-color:var(--gold2);background:#1c1a17;transform:translateY(-
   <button id="soundToggle" aria-pressed="false">Suono: off</button>
   <span class="status" id="status">Pronto</span>
 </div>
-
-<a class="catalog-link" href="./mazzo.html">Esplora il mazzo</a>
-<a class="catalog-link" href="./progetto.html">Il progetto</a>
 
 <div id="instruction" class="instruction">Clicca su una carta per rivelarla</div>
 

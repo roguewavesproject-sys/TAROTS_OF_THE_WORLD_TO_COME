@@ -1,0 +1,21 @@
+/* Rogue Waves — cornice espositiva / coesistenza */
+:root{--gold:#c9a56a;--gold2:#947b4e;--muted:#aaa59a;--border:#39433e;--panel:rgba(15,21,20,.88)}
+body{background:radial-gradient(ellipse at 0% 12%,#10332f 0,transparent 35%),radial-gradient(ellipse at 100% 85%,#102b29 0,transparent 32%),#090b0b;color:var(--text)}
+body:before{content:none}
+main{position:relative;isolation:isolate;max-width:1160px;margin:20px auto;padding-top:calc(40px + env(safe-area-inset-top));padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+main:before{content:"";position:absolute;inset:0 6px;z-index:-1;pointer-events:none;border:1px solid #92794b55;background:url('./assets/cornice.svg') left top/150px 150px no-repeat,url('./assets/cornice.svg') right bottom/150px 150px no-repeat;opacity:.85}
+header{border-bottom:1px solid #947b4e66;padding-bottom:24px;margin-bottom:30px}
+h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:.045em;text-wrap:balance}
+.sub{color:#b4ad9e;letter-spacing:.15em}
+.rw-nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 22px;margin:24px 0 0}
+.rw-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;color:#ddd5c5;text-decoration:none;background:none;border:0;border-bottom:1px solid transparent;border-radius:0;font:15px Georgia,serif;letter-spacing:.035em}
+.rw-nav a[aria-current=page]{color:var(--gold);border-bottom-color:var(--gold)}
+.rw-nav a:hover{color:var(--gold);background:none}
+.controls{border-radius:4px;box-shadow:none;background:#101817b8}
+button:not(.tile),select{border-radius:4px}
+#soundToggle{border-radius:4px!important;background:#101817!important}
+.gallery{gap:28px 20px}.tile img,.detail img,figure img{border-radius:3px;border-color:#947b4e88}.tile .roman{font-size:21px}.tile:hover img{outline:1px solid #c9a56a}
+dialog{background:#101615;border-radius:4px;border-color:#947b4e}.detail p{line-height:1.75}
+article{max-width:820px;margin:auto}article p{line-height:1.85}article .closing{border-top:1px solid #947b4e66;padding-top:28px}
+footer,.project-credit{border-top:1px solid #947b4e55;padding-top:25px;margin-top:35px}.rw-logo{width:90px;height:90px}
+@media(max-width:600px){main{margin:8px 0;padding-left:18px;padding-right:18px}main:before{inset:0 5px;background-size:65px 65px,65px 65px}header{padding-bottom:16px}.rw-nav{gap:4px 14px;margin-top:16px}.rw-nav a{font-size:14px}.gallery{gap:20px 12px}.sub{letter-spacing:.09em}}
