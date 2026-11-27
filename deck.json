@@ -23,14 +23,14 @@
       "name": "La Papessa",
       "image": "cards/02.webp",
       "description": "La Papessa, la Sacerdotessa, la Sciamana, il Femminino Sacro, la Dea, rappresenta l’interposizione tra bene e male, negativo e positivo, uomo e donna. È la praticante della Magia che si fa sentiero tra gli opposti, il consiglio di seguire l’istinto rispetto alla ragione. L’Alta Sacerdotessa è tramite con il trascendente, con lo spirituale, rappresentato tecnologicamente dalle cuffie bluetooth, con il simbolo della mela, il frutto proibito della conoscenza portato in dono agli uomini dalla donna.",
-      "upright": "Vi è equilibrio in noi, senza pregiudizi o paura di ciò che non conosciamo",
-      "reversed": "Non riusciamo a comprendere davvero ciò che ci circonda, barricati nelle nostre convinzioni"
+      "upright": "Vi è equilibrio in noi, senza pregiudizi o paura di ciò che non conosciamo.",
+      "reversed": "Non riusciamo a comprendere davvero ciò che ci circonda, barricati nelle nostre convinzioni."
     },
     {
       "id": 3,
       "name": "L’Imperatrice",
       "image": "cards/03.webp",
-      "description": "La mantide è la matriarca per antonomasia. Regina e predatrice, amante temibile e archetipo di un’indipendenza femminile radicale e spietata. La mantide orchidea, con la sua colorazione seducente e le sue movenze sensuali incarna il controllo totale sulla propria sessualità e riproduzione (concetto richiamato dal sex toy), arrivando all’estremo a dominare o annullare la figura maschile. L’Imperatrice è Venere, ma anche Inanna, l’unione di amore, sesso e guerra. Al pari dell’Imperatore è una carte di potere temporale, di dominio assoluto, in bilico tra autorevolezza e autoritarismo. Dove il potere si radicalizza, non vi è progresso o cambiamento, ma solo uno slittamento di prospettiva.",
+      "description": "La mantide è la matriarca per antonomasia. Regina e predatrice, amante temibile e archetipo di un’indipendenza femminile radicale e spietata. La mantide orchidea, con la sua colorazione seducente e le sue movenze sensuali, incarna il controllo totale sulla propria sessualità e riproduzione (concetto richiamato dal sex toy), arrivando all’estremo a dominare o annullare la figura maschile. L’Imperatrice è Venere, ma anche Inanna, l’unione di amore, sesso e guerra. Al pari dell’Imperatore è una carta di potere temporale, di dominio assoluto, in bilico tra autorevolezza e autoritarismo. Dove il potere si radicalizza, non vi è progresso o cambiamento, ma solo uno slittamento di prospettiva.",
       "upright": "Esercito un potere diverso da quello costituito, ma è davvero differente?",
       "reversed": "Con la mia consapevolezza, modifico lo status quo."
     },
@@ -38,7 +38,7 @@
       "id": 4,
       "name": "L’Imperatore",
       "image": "cards/04.webp",
-      "description": "la carta dell’Imperatore vuole rappresentare i nuovi simboli del potere odierno, regalie imperiali. Al posto dello scettro, della spada imperiale e relativo fodero, abbiamo le declinazioni contemporanee dell’esercizio di dominio: l’apparato militare, l’apparato satellitare e informatico e, infine, una bandiera indefinita, vessillo di confini nazionali e di nuove conquiste. Il teschio di un pinguino imperatore, su cui metaforicamente è piantata la bandiera, rappresenta la vittima sacrificale di un sistema predatorio e al contempo il memento della sorte che attende ogni essere vivente a causa di questa conquista senza limiti. L’Imperatore saggio sa che la crescita infinita è un mito, che la sopravvivenza si basa su cicli in equilibrio. Serve sostituire gli strumenti di oppressione con una cooperazione globale e di lungo termine.",
+      "description": "La carta dell’Imperatore vuole rappresentare i nuovi simboli del potere odierno, regalie imperiali. Al posto dello scettro, della spada imperiale e relativo fodero, abbiamo le declinazioni contemporanee dell’esercizio di dominio: l’apparato militare, l’apparato satellitare e informatico e, infine, una bandiera indefinita, vessillo di confini nazionali e di nuove conquiste. Il teschio di un pinguino imperatore, su cui metaforicamente è piantata la bandiera, rappresenta la vittima sacrificale di un sistema predatorio e al contempo il memento della sorte che attende ogni essere vivente a causa di questa conquista senza limiti. L’Imperatore saggio sa che la crescita infinita è un mito, che la sopravvivenza si basa su cicli in equilibrio. Serve sostituire gli strumenti di oppressione con una cooperazione globale e di lungo termine.",
       "upright": "Mi impongo con autoritarismo, senza mettermi in discussione.",
       "reversed": "Consapevole delle fallacie del sistema, utilizzo i miei privilegi per cambiare il mondo attorno a me."
     },
@@ -46,7 +46,7 @@
       "id": 5,
       "name": "Il Papa",
       "image": "cards/05.webp",
-      "description": "Al potere temporale si affianca il potere spirituale, che governa corpo e mente in egual misura. È lo sciamano, il sacerdote, il maestro, che incarna il ruolo dello psicopompo tra il materiale e l’immateriale. Il suo sguardo vede l’invisibile e attraverso di lui si tocca l’infinito. Ma il potere corrompe. La figura sacerdotale maschile, tramite in terra con il divino, si eleva a ierocrazia. \nO in estremo diventa Dio stesso, padre e padrone dell’umanità tutta e custode della verità suprema. La bandiera unisce tutti verso un pensiero unico, l’idea primigena che non ammette contraddizioni. La carta del Papa invita a diffidare degli idoli dorati, dai falsi profeti, dagli oracoli artificiali.",
+      "description": "Al potere temporale si affianca il potere spirituale, che governa corpo e mente in egual misura. È lo sciamano, il sacerdote, il maestro, che incarna il ruolo dello psicopompo tra il materiale e l’immateriale. Il suo sguardo vede l’invisibile e attraverso di lui si tocca l’infinito. Ma il potere corrompe. La figura sacerdotale maschile, tramite in terra con il divino, si eleva a ierocrazia. \nO in estremo diventa Dio stesso, padre e padrone dell’umanità tutta e custode della verità suprema. La bandiera unisce tutti verso un pensiero unico, l’idea primigena che non ammette contraddizioni. La carta del Papa invita a diffidare degli idoli dorati, dei falsi profeti, degli oracoli artificiali.",
       "upright": "Considero le mie credenze e convinzioni come unica verità.",
       "reversed": "Rimango aperto all'ascolto e amplio i miei orizzonti."
     },
@@ -64,7 +64,7 @@
       "image": "cards/07.webp",
       "description": "L’umanità ha iniziato a muoversi nel mondo grazie alla ruota, alle prime navi, alle ali artificiali: la possibilità di spostarsi agevolmente ovunque ha decretato la sua vittoria su qualsiasi pericolo e sbloccato nuovi orizzonti di pensiero e azione. Guidati dalla stella polare, i navigatori potevano percorrere rotte mai esplorate, alla luce delle stelle e della luna. Grazie alla tecnologia si scavano montagne, tunnel sottomarini, si collega ogni continente. Ma la facilità ha un prezzo, ogni scorciatoia richiede un tributo. Utilizzare la tecnologia non significa diventarne dipendenti, o addirittura vivere in funzione di essa.",
       "upright": "Cerco di utilizzare gli strumenti creati dall'uomo senza distruggere il pianeta.",
-      "reversed": "Ogni nuovo traguardo, ogni conquista, lascia dietro di sè una scia di devastazione."
+      "reversed": "Ogni nuovo traguardo, ogni conquista, lascia dietro di sé una scia di devastazione."
     },
     {
       "id": 8,
@@ -102,7 +102,7 @@
       "id": 12,
       "name": "L’Appeso",
       "image": "cards/12.webp",
-      "description": "Nell’Hávamál Odino si appende all’albero cosmico Yggdrasill per svelare i segreti delle rune, origine di ogni conoscenza e di ogni potere. Il sacrificio del sé per raggiungere stati di coscienza superiori. Ogni studio, ogni momento dedicato al proprio percorso di miglioramento richiede sacrifici, sforzi fisici e mentali. Ogni nuovo tassello nell’apprendimento aggiunge strati di nozioni e allena la mente a nuove logiche, prospettive e visioni.",
+      "description": "Nell’Hávamál Odino si appende all’albero cosmico Yggdrasill per svelare i segreti delle rune, origine di ogni conoscenza e di ogni potere. Il sacrificio del sé per raggiungere stati di coscienza superiori. Ogni studio, ogni momento dedicato al proprio percorso di miglioramento, richiede sacrifici, sforzi fisici e mentali. Ogni nuovo tassello nell’apprendimento aggiunge strati di nozioni e allena la mente a nuove logiche, prospettive e visioni.",
       "upright": "Studiamo e impariamo per evolvere come individui e come specie.",
       "reversed": "Siamo accecati dall'ignoranza e guidati dall'assenza di consapevolezza."
     },
@@ -151,7 +151,7 @@
       "id": 18,
       "name": "La Luna",
       "image": "cards/18.webp",
-      "description": "Alla luce della luna, ciò che ci circonda assume tratti particolari, nuovi, un punto di vista differente rispetto a ciò che osserviamo alla luce del sole. La luna ci invita a muoverci con cautela e a seguire i sentieri illuminati dalla sua fioca luce. È timore reverenziale quello che chiede, l’avvicinarsi implorante a lei in punta di piedi, con rispetto a gentilezza. La luna da sempre ha guidato l’umanità verso nuovi orizzonti, non solo sul pianeta Terra ma anche oltre le nubi, su su oltre lo spazio conosciuto.  Protagonista di film, canzoni, poesie, saggi, racconti, pièce teatrali, la Luna ci abbraccia con la sua tiepida luce, frescura e riparo nella notte.",
+      "description": "Alla luce della luna, ciò che ci circonda assume tratti particolari, nuovi, un punto di vista differente rispetto a ciò che osserviamo alla luce del sole. La luna ci invita a muoverci con cautela e a seguire i sentieri illuminati dalla sua fioca luce. È timore reverenziale quello che chiede, l’avvicinarsi implorante a lei in punta di piedi, con rispetto e gentilezza. La luna da sempre ha guidato l’umanità verso nuovi orizzonti, non solo sul pianeta Terra ma anche oltre le nubi, su su oltre lo spazio conosciuto.  Protagonista di film, canzoni, poesie, saggi, racconti, pièce teatrali, la Luna ci abbraccia con la sua tiepida luce, frescura e riparo nella notte.",
       "upright": "Alziamo gli occhi al cielo immaginandoci un nuovo futuro.",
       "reversed": "La paura dell'ignoto ci immobilizza."
     },

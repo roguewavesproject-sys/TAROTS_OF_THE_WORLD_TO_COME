@@ -278,7 +278,7 @@ button:hover{border-color:var(--gold2);background:#1c1a17;transform:translateY(-
 
 <script>
 let deckData=null;
-let soundEnabled=false;
+
 let audioCtx=null;
 
 async function loadDeck(){
@@ -313,69 +313,6 @@ function shuffledCopy(arr){
     [a[i],a[j]]=[a[j],a[i]];
   }
   return a;
-}
-
-let ambientAudio=null;
-let ambientFadeTimer=null;
-
-function initAmbientAudio(){
-  if(ambientAudio) return;
-  ambientAudio=new Audio("assets/ambient.mp3");
-  ambientAudio.loop=true;
-  ambientAudio.preload="auto";
-  ambientAudio.volume=0;
-}
-
-function clearAmbientFade(){
-  if(ambientFadeTimer){
-    clearInterval(ambientFadeTimer);
-    ambientFadeTimer=null;
-  }
-}
-
-function fadeAmbientTo(target,duration=2500,stopAtEnd=false){
-  initAmbientAudio();
-  clearAmbientFade();
-
-  const start=ambientAudio.volume;
-  const steps=40;
-  const stepMs=Math.max(20,Math.floor(duration/steps));
-  let current=0;
-
-  ambientFadeTimer=setInterval(()=>{
-    current++;
-    const t=current/steps;
-    const next=start+(target-start)*t;
-    ambientAudio.volume=Math.max(0,Math.min(1,next));
-
-    if(current>=steps){
-      clearAmbientFade();
-      ambientAudio.volume=target;
-      if(stopAtEnd && target===0){
-        ambientAudio.pause();
-        ambientAudio.currentTime=0;
-      }
-    }
-  },stepMs);
-}
-
-async function startAmbient(){
-  initAmbientAudio();
-  try{
-    await ambientAudio.play();
-    fadeAmbientTo(0.24,2500,false);
-  }catch(e){
-    soundEnabled=false;
-    const b=document.getElementById("soundToggle");
-    b.textContent="Suono: off";
-    b.classList.remove("active");
-    b.setAttribute("aria-pressed","false");
-  }
-}
-
-function stopAmbient(){
-  if(!ambientAudio) return;
-  fadeAmbientTo(0,2200,true);
 }
 
 function drawSpecific(n,mode="single"){
@@ -490,18 +427,7 @@ document.getElementById("reset").addEventListener("click",()=>{
   result.innerHTML="";
   document.getElementById("instruction").classList.remove("visible");
 });
-document.getElementById("soundToggle").addEventListener("click",async e=>{
-  soundEnabled=!soundEnabled;
-  e.currentTarget.textContent=`Suono: ${soundEnabled?"on":"off"}`;
-  e.currentTarget.classList.toggle("active",soundEnabled);
-  e.currentTarget.setAttribute("aria-pressed",String(soundEnabled));
 
-  if(soundEnabled){
-    await startAmbient();
-  }else{
-    stopAmbient();
-  }
-});
 
 loadDeck();
 </script>
@@ -514,5 +440,5 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 
-</body>
+<script src="./ambient-player.js"></script></body>
 </html>

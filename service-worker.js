@@ -1,6 +1,7 @@
-const CACHE_NAME = "tarocchi-mondo-v1-6-progetto";
+const CACHE_NAME = "tarocchi-mondo-v1-7-audio";
 
 const CORE = [
+  "./ambient-player.js",
   "./",
   "./index.html",
   "./mazzo.html",
