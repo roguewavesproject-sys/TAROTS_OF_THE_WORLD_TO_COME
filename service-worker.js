@@ -1,4 +1,4 @@
-const CACHE_NAME = "tarocchi-mondo-v1-9-cornice";
+const CACHE_NAME = "tarocchi-mondo-v1-10-sostegno";
 
 const CORE = [
   "./ambient-player.js",
@@ -9,6 +9,7 @@ const CORE = [
   "./index.html",
   "./mazzo.html",
   "./progetto.html",
+  "./grazie.html",
   "./assets/rogue-waves.jpg",
   "./deck.json",
   "./manifest.webmanifest",
@@ -73,6 +74,7 @@ self.addEventListener("fetch", event => {
     url.pathname.endsWith("/index.html") ||
     url.pathname.endsWith("/mazzo.html") ||
     url.pathname.endsWith("/progetto.html") ||
+    url.pathname.endsWith("/grazie.html") ||
     url.pathname.endsWith("/deck.json");
 
   if (isAppData) {
@@ -88,7 +90,7 @@ self.addEventListener("fetch", event => {
         return (
           (await caches.match(event.request)) ||
           (event.request.mode === "navigate"
-            ? (url.pathname.endsWith("/progetto.html") ? await caches.match("./progetto.html") : url.pathname.endsWith("/mazzo.html") ? await caches.match("./mazzo.html") : (await caches.match("./index.html")) || (await caches.match("./"))) || Response.error()
+            ? (url.pathname.endsWith("/grazie.html") ? await caches.match("./grazie.html") : url.pathname.endsWith("/progetto.html") ? await caches.match("./progetto.html") : url.pathname.endsWith("/mazzo.html") ? await caches.match("./mazzo.html") : (await caches.match("./index.html")) || (await caches.match("./"))) || Response.error()
             : Response.error())
         );
       }
