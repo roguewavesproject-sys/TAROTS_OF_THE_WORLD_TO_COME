@@ -200,52 +200,51 @@ button:hover{border-color:var(--gold2);background:#1c1a17;transform:translateY(-
   *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 
-    .meaning{
-      width:min(100%,560px);
-      margin:14px auto 0;
-      padding:16px 17px 17px;
-      border:1px solid rgba(198,155,73,.30);
-      border-radius:14px;
-      background:rgba(12,12,12,.82);
-      text-align:left;
-      opacity:0;
-      transform:translateY(8px);
-      max-height:0;
-      overflow:hidden;
-      transition:opacity .45s ease, transform .45s ease, max-height .65s ease, padding .45s ease;
-      padding-top:0;
-      padding-bottom:0;
-      pointer-events:none;
-    }
-    .card-shell.revealed .meaning{
-      opacity:1;
-      transform:translateY(0);
-      max-height:900px;
-      padding-top:16px;
-      padding-bottom:17px;
-      pointer-events:auto;
-    }
-    .meaning-section + .meaning-section{margin-top:13px}
-    .meaning-label{
-      color:var(--gold);
-      font-size:.72rem;
-      letter-spacing:.13em;
-      text-transform:uppercase;
-      margin-bottom:5px;
-      font-weight:700;
-    }
-    .meaning-text{
-      color:#d7d2c9;
-      font-size:.93rem;
-      line-height:1.55;
-    }
-    .meaning-current{
-      border-top:1px solid rgba(198,155,73,.22);
-      margin-top:14px;
-      padding-top:13px;
-    }
-    .meaning-current .meaning-text{color:var(--text)}
-
+/* Interpretation dialog — separate from the spread. */
+.card-shell.revealed .card-button{cursor:zoom-in}
+.card-shell .meta{visibility:hidden}
+.card-shell.revealed .meta{visibility:visible}
+#reading-dialog{
+  position:fixed;inset:0;margin:auto;width:min(92vw,840px);
+  max-width:calc(100% - 24px);max-height:88vh;max-height:88dvh;
+  padding:0;border:1px solid var(--gold2);border-radius:4px;
+  background:#101615;color:var(--text);box-shadow:0 24px 80px #000b;
+  overflow:auto;overscroll-behavior:contain;
+}
+#reading-dialog[open]{animation:reading-open .32s ease both}
+#reading-dialog::backdrop{background:rgba(0,0,0,.78);animation:fade .25s ease both}
+@keyframes reading-open{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.reading-top{
+  position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;
+  padding:8px 12px 0;background:#101615;
+}
+#reading-close{
+  color:var(--gold);background:#101615;border:1px solid var(--gold2);
+  width:44px;height:44px;min-height:44px;padding:0;line-height:1;font-size:26px;
+}
+#reading-close:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.reading-content{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);
+  gap:24px;padding:4px 24px 24px;align-items:start;
+}
+.reading-art{
+  display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;
+  border:1px solid var(--gold2);border-radius:3px;background:#080808;
+}
+.reading-art.reversed{transform:rotate(180deg)}
+#reading-title{font:400 clamp(23px,3vw,34px)/1.2 Georgia,serif;color:var(--gold);margin:0 0 6px}
+#reading-orientation{color:var(--gold);font-size:13px;margin:0 0 22px}
+.reading-label{font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.reading-text{font-size:15px;line-height:1.75;color:#e0dcd2;white-space:pre-line;margin:0;overflow-wrap:break-word}
+.reading-current{border-top:1px solid #947b4e55;margin-top:24px;padding-top:20px}
+@media(max-width:600px){
+  #reading-dialog{width:calc(100% - 24px);max-height:90vh;max-height:90dvh}
+  .reading-content{grid-template-columns:1fr;gap:18px;padding:4px 18px 22px}
+  .reading-art{width:auto;max-width:100%;height:auto;max-height:32vh;max-height:32dvh;margin:0 auto}
+  #reading-title,#reading-orientation{text-align:center}
+}
+body.reading-open{overflow:hidden}
+#reading-dialog [hidden]{display:none!important}
 .catalog-link{display:block;width:fit-content;margin:18px auto 0;padding:11px 20px;border:1px solid var(--gold2);border-radius:10px;color:var(--gold);text-decoration:none;text-align:center;background:#151515}.catalog-link:hover{background:#242017}
 .rw-logo{display:block;width:90px;height:90px;object-fit:contain;border-radius:50%;margin:0 auto 12px}
 </style>
@@ -265,16 +264,90 @@ button:hover{border-color:var(--gold2);background:#1c1a17;transform:translateY(-
   <span class="status" id="status"><span data-en="Ready">Pronto</span></span>
 </div>
 
-<div id="instruction" class="instruction"><span data-en="Tap a card to reveal it">Clicca su una carta per rivelarla</span></div>
+<div id="instruction" class="instruction" aria-live="polite">Tocca una carta per rivelarla</div>
 
 <div id="result"></div>
 
 <div class="footer-note"><span data-en="What future can we imagine?">Quale futuro è possibile immaginare?</span></div>
 <section class="rw-support" aria-label="Sostieni il progetto" data-en-aria-label="Support the project"><h2><span data-en="Support the project">Sostieni il progetto</span></h2><p><span data-en="If you would like to support our artistic research and the creation of new works, you are welcome to make a voluntary contribution to Rogue Waves.">Se desideri sostenere la nostra ricerca artistica e la realizzazione di nuove opere, puoi contribuire liberamente al progetto Rogue Waves.</span></p><a class="rw-support-button" href="https://www.paypal.com/ncp/payment/FLHHK7RY3898N"><span data-en="Support Rogue Waves">Sostieni Rogue Waves</span></a><small><span data-en="Voluntary contribution via PayPal">Contributo volontario tramite PayPal</span></small></section><div class="project-credit"><img class="rw-logo" src="./assets/rogue-waves.jpg" alt="Rogue Waves" width="90" height="90"><span data-en="A Rogue Waves project. All rights reserved.">Un progetto Rogue Waves. Tutti i diritti riservati</span></div>
 </main>
+<dialog id="reading-dialog" aria-labelledby="reading-title">
+  <div class="reading-top">
+    <button id="reading-close" type="button" aria-label="Chiudi" data-en-aria-label="Close">×</button>
+  </div>
+  <div class="reading-content">
+    <img id="reading-art" class="reading-art" alt="">
+    <div>
+      <h2 id="reading-title"></h2>
+      <p id="reading-orientation"></p>
+      <section id="reading-description-section">
+        <h3 class="reading-label"><span data-en="General description">Descrizione generale</span></h3>
+        <p id="reading-description" class="reading-text"></p>
+      </section>
+      <section id="reading-meaning-section" class="reading-current">
+        <h3 id="reading-meaning-label" class="reading-label"></h3>
+        <p id="reading-meaning" class="reading-text"></p>
+      </section>
+    </div>
+  </div>
+</dialog>
 
 <script src="./rw-i18n.js"></script><script>
 let deckData=null;
+const readingDialog=document.getElementById("reading-dialog");
+let activeReading=null;
+function orientationLabel(c){
+  return c.isReversed?RW.t("Rovesciata","Reversed"):RW.t("Dritta","Upright");
+}
+function refreshReading(){
+  if(!activeReading)return;
+  const c=activeReading, translated=RW.card(c);
+  const art=document.getElementById("reading-art");
+  art.src=c.image;art.alt=translated.name;
+  art.className="reading-art"+(c.isReversed?" reversed":"");
+  document.getElementById("reading-title").textContent=String(c.id).padStart(2,"0")+" · "+translated.name;
+  document.getElementById("reading-orientation").textContent=orientationLabel(c);
+  const description=translated.description||"";
+  const meaning=(c.isReversed?translated.reversed:translated.upright)||"";
+  document.getElementById("reading-description").textContent=description;
+  document.getElementById("reading-description-section").hidden=!description.trim();
+  document.getElementById("reading-meaning-label").textContent=c.isReversed?RW.t("Significato rovesciato","Reversed meaning"):RW.t("Significato dritto","Upright meaning");
+  document.getElementById("reading-meaning").textContent=meaning;
+  document.getElementById("reading-meaning-section").hidden=!meaning.trim();
+}
+function openReading(c){
+  activeReading=c;
+  refreshReading();
+  if(!readingDialog.open)readingDialog.showModal();
+  document.body.classList.add("reading-open");
+  readingDialog.scrollTop=0;
+}
+function closeReading(){
+  if(readingDialog.open)readingDialog.close();
+}
+document.getElementById("reading-close").addEventListener("click",closeReading);
+readingDialog.addEventListener("close",()=>{
+  activeReading=null;
+  document.body.classList.remove("reading-open");
+});
+let outsidePointer=false;
+function outsideDialog(e){
+  const r=readingDialog.getBoundingClientRect();
+  return e.target===readingDialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);
+}
+readingDialog.addEventListener("pointerdown",e=>{outsidePointer=outsideDialog(e);});
+readingDialog.addEventListener("click",e=>{if(outsidePointer&&outsideDialog(e))closeReading();outsidePointer=false;});
+function updateInstruction(){
+  const cards=[...document.querySelectorAll(".card-shell")];
+  const revealed=cards.filter(c=>c.classList.contains("revealed")).length;
+  const instruction=document.getElementById("instruction");
+  instruction.textContent=revealed===0
+    ?RW.t("Tocca una carta per rivelarla","Tap a card to reveal it")
+    :revealed===cards.length
+      ?RW.t("Tocca di nuovo la carta per leggerne il significato","Tap a card again for its meaning")
+      :RW.t("Tocca una carta rivelata per leggerne il significato","Tap a revealed card for its meaning");
+}
+
 
 let audioCtx=null;
 
@@ -306,6 +379,8 @@ async function loadDeck(){
 document.addEventListener("rw-language-change",()=>{
   updateDeckStatus();
   document.querySelectorAll(".card-shell").forEach(shell=>{if(shell.refreshLanguage)shell.refreshLanguage();});
+  updateInstruction();
+  if(readingDialog.open)refreshReading();
 });
 
 function secureRandomInt(max){
@@ -333,6 +408,7 @@ function drawSpecific(n,mode="single"){
     isReversed: card.always_upright ? false : secureRandomInt(2)===1
   }));
 
+  closeReading();
   const result=document.getElementById("result");
   result.className=mode==="four" ? "grid four-spread" : "grid";
   result.innerHTML="";
@@ -390,48 +466,36 @@ function drawSpecific(n,mode="single"){
     orient.textContent=c.isReversed?"Rovesciata":"Dritta";
     meta.append(name,orient);
 
-    const meaning=document.createElement("div");
-    meaning.className="meaning";
-
+    meta.setAttribute("aria-hidden","true");
     function refreshLanguage(){
       const translated=RW.card(c);
       name.textContent=String(c.id).padStart(2,"0")+" · "+translated.name;
-      orient.textContent=c.isReversed?RW.t("Rovesciata","Reversed"):RW.t("Dritta","Upright");
+      orient.textContent=orientationLabel(c);
       backImg.alt=RW.t("Dorso della carta","Card back");
       img.alt=translated.name;
-      button.setAttribute("aria-label",shell.classList.contains("revealed")
-        ? translated.name+", "+orient.textContent
+      const revealed=shell.classList.contains("revealed");
+      button.setAttribute("aria-label",revealed
+        ? translated.name+", "+orient.textContent+". "+RW.t("Apri interpretazione","Open interpretation")
         : RW.t("Rivela la carta ","Reveal card ")+(index+1));
-      meaning.innerHTML="";
-      const sections=[
-        [RW.t("Descrizione generale","General description"), translated.description||""],
-        [c.isReversed?RW.t("Significato rovesciato","Reversed meaning"):RW.t("Significato dritto","Upright meaning"),
-         c.isReversed?(translated.reversed||""):(translated.upright||"")]
-      ];
-      sections.forEach(([label,text])=>{
-        const section=document.createElement("div");
-        section.className="meaning-section";
-        const lab=document.createElement("div");
-        lab.className="meaning-label";
-        lab.textContent=label;
-        const txt=document.createElement("div");
-        txt.className="meaning-text";
-        txt.textContent=text;
-        section.append(lab,txt);
-        meaning.appendChild(section);
-      });
+      if(revealed)button.setAttribute("aria-haspopup","dialog");
     }
     shell.refreshLanguage=refreshLanguage;
     refreshLanguage();
     button.addEventListener("click",()=>{
-      if(shell.classList.contains("revealed")) return;
+      if(shell.classList.contains("revealed")){
+        openReading(c);
+        return;
+      }
       shell.classList.add("revealed");
+      meta.setAttribute("aria-hidden","false");
       refreshLanguage();
+      updateInstruction();
     });
 
-    shell.append(button,meta,meaning);
+    shell.append(button,meta);
     result.appendChild(shell);
   });
+  updateInstruction();
 }
 
 document.getElementById("single").addEventListener("click",()=>{
@@ -442,6 +506,7 @@ document.getElementById("fourSpread").addEventListener("click",()=>{
   drawSpecific(4,"four");
 });
 document.getElementById("reset").addEventListener("click",()=>{
+  closeReading();
   const result=document.getElementById("result");
   result.className="";
   result.innerHTML="";
