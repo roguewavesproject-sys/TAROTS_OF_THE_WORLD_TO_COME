@@ -73,11 +73,12 @@ button:hover{border-color:var(--gold2);background:#1c1a17;transform:translateY(-
   display:grid;
   grid-template-columns:repeat(auto-fit,250px);
   justify-content:center;
-  gap:26px;
+  --spread-gap:26px;
+  gap:var(--spread-gap);
   align-items:start
 }
 .grid.four-spread{
-  grid-template-columns:repeat(3,250px);
+  grid-template-columns:repeat(3,minmax(0,250px));
   grid-template-areas:
     ". setting ."
     "card2 card3 card4";
@@ -101,6 +102,8 @@ button:hover{border-color:var(--gold2);background:#1c1a17;transform:translateY(-
   color:var(--muted);text-align:center;background:rgba(255,255,255,.01)
 }
 .card-shell{
+  /* Keep the artwork at the grid column width, regardless of caption length. */
+  width:100%;min-width:0;margin:0;
   perspective:1200px;
   animation:cardArrive .6s cubic-bezier(.2,.75,.25,1) both;
   animation-delay:var(--delay,0ms)
@@ -157,7 +160,7 @@ button:hover{border-color:var(--gold2);background:#1c1a17;transform:translateY(-
 @keyframes cardArrive{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
 @media(max-width:820px){
   .grid.four-spread{
-    grid-template-columns:repeat(2,minmax(150px,220px));
+    grid-template-columns:repeat(2,minmax(0,220px));
     grid-template-areas:
       "setting setting"
       "card2 card3"
@@ -166,7 +169,8 @@ button:hover{border-color:var(--gold2);background:#1c1a17;transform:translateY(-
   .grid.four-spread .card-shell:nth-child(1),
   .grid.four-spread .card-shell:nth-child(4){
     justify-self:center;
-    width:220px;
+    width:calc((100% - var(--spread-gap))/2);
+    max-width:220px;
   }
 }
 
@@ -178,7 +182,7 @@ button:hover{border-color:var(--gold2);background:#1c1a17;transform:translateY(-
   .grid{
     grid-template-columns:repeat(auto-fit,minmax(150px,220px));
     justify-content:center;
-    gap:16px
+    --spread-gap:16px
   }
 }
 @media(max-width:420px){
@@ -191,8 +195,10 @@ button:hover{border-color:var(--gold2);background:#1c1a17;transform:translateY(-
       "card3"
       "card4";
   }
-  .grid.four-spread .card-shell{
-    width:auto;
+  .grid.four-spread .card-shell,
+  .grid.four-spread .card-shell:nth-child(1),
+  .grid.four-spread .card-shell:nth-child(4){
+    width:100%;max-width:none;
     justify-self:stretch;
   }
 }
