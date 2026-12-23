@@ -44,7 +44,7 @@ const $=id=>document.getElementById(id);
 const modal=$('modal');
 const roman=n=>['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'][n]??String(n);
 const suits={bastoni:['Bastoni','Wands'],coppe:['Coppe','Cups'],spade:['Spade','Swords'],denari:['Astri','Stars']};
-const rankMark=n=>n<=10?(n===1?'A':String(n)):RW.lang()==='en'?['Page','Knight','Queen','King'][n-11]:['Paggio','Cav.','Regina','Re'][n-11];
+const rankMark=n=>n<=10?(n===1?'A':String(n)):RW.lang()==='en'?['Page','Knight','Queen','King'][n-11]:['Paggio','Cavaliere','Regina','Re'][n-11];
 let group='major',suit='bastoni',major=[],minor=[],available=[],current=0;
 let majorState='loading',minorState='loading',englishAvailable=true;
 const hasText=v=>typeof v==='string' && v.trim().length>0;
