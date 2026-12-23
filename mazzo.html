@@ -36,7 +36,6 @@
 </div>
 </div>
 <p id="status" class="catalogue-count" role="status">Caricamento del mazzo…</p>
-<p id="minor-note" class="catalogue-note" hidden><span data-en="The cards still in progress will appear here as the project develops.">Le carte ancora in lavorazione saranno pubblicate qui man mano che il progetto prenderà forma.</span></p>
 <section id="gallery" class="gallery" aria-label="Arcani maggiori"></section><section class="rw-support" aria-label="Sostieni il progetto" data-en-aria-label="Support the project"><h2><span data-en="Support the project">Sostieni il progetto</span></h2><p><span data-en="If you would like to support our artistic research and the creation of new works, you are welcome to make a voluntary contribution to Rogue Waves.">Se desideri sostenere la nostra ricerca artistica e la realizzazione di nuove opere, puoi contribuire liberamente al progetto Rogue Waves.</span></p><a class="rw-support-button" href="https://www.paypal.com/ncp/payment/FLHHK7RY3898N"><span data-en="Support Rogue Waves">Sostieni Rogue Waves</span></a><small><span data-en="Voluntary contribution via PayPal">Contributo volontario tramite PayPal</span></small></section><footer><img class="rw-logo" src="./assets/rogue-waves.jpg" alt="Rogue Waves" width="90" height="90"><span data-en="A Rogue Waves project. All rights reserved.">Un progetto Rogue Waves. Tutti i diritti riservati</span></footer></main>
 <dialog id="modal" aria-labelledby="card-title"><button class="close" id="close"><span data-en="Close ×">Chiudi ×</span></button><div class="detail"><img id="art" alt=""><p id="art-error" hidden><span data-en="Image unavailable">Immagine non disponibile</span></p><div><div id="arcano" class="arcano"></div><h2 id="card-title"></h2><div id="card-texts"><p id="translation-note" hidden><span data-en="The English translation of this card is not yet available. Missing passages are shown in Italian.">La traduzione inglese di questa carta non è ancora disponibile. I passaggi mancanti sono mostrati in italiano.</span></p><h3><span data-en="General description">Descrizione generale</span></h3><p id="description"></p><h3><span data-en="Upright meaning">Significato dritto</span></h3><p id="upright"></p><section id="reverse-section"><h3><span data-en="Reversed meaning">Significato rovesciato</span></h3><p id="reversed"></p></section><p id="always" hidden><span data-en="This card is always drawn upright.">Questa carta viene pescata sempre dritta.</span></p></div></div></div><nav class="nav" aria-label="Navigazione carte" data-en-aria-label="Card navigation"><button id="prev"><span data-en="← Previous">← Precedente</span></button><button id="next"><span data-en="Next →">Successiva →</span></button></nav></dialog>
 <script src="./rw-i18n.js"></script><script>
@@ -100,7 +99,6 @@ function renderGallery(){
   $('major-tab').setAttribute('aria-pressed',String(group==='major'));
   $('minor-tab').setAttribute('aria-pressed',String(group==='minor'));
   $('minor-controls').hidden=group!=='minor';
-  $('minor-note').hidden=true;
   Object.keys(suits).forEach(key=>$('suit-'+key).setAttribute('aria-pressed',String(suit===key)));
   const state=group==='major'?majorState:minorState;
   const status=$('status');status.hidden=false;
@@ -112,8 +110,8 @@ function renderGallery(){
   const missing=group==='major' && !englishAvailable && RW.lang()==='en';
   status.textContent=group==='major'
     ? RW.t(cards.length+' Arcani Maggiori',cards.length+' Major Arcana')+(missing?' · English card texts unavailable.':'')
-    : RW.t(available.length+' di '+cards.length+' carte visibili · '+cards.filter(complete).length+' schede complete',available.length+' of '+cards.length+' cards visible · '+cards.filter(complete).length+' complete entries');
-  $('minor-note').hidden=group!=='minor' || available.length===cards.length;
+    : '';
+  status.hidden=group==='minor';
   cards.forEach(source=>{
     const c=localized(source),ready=group==='major'||visiblePhoto(source);
     const tile=document.createElement(ready?'button':'div');
