@@ -1,0 +1,23 @@
+ROGUE WAVES — ARCANI MINORI / ASTRI
+
+Cartella tecnica: cards/minori/denari/
+Le fotografie con (*) sono quelle indicate nello screenshot del catalogo.
+
+(*) asso-astri.webp
+(*) due-astri.webp
+(*) tre-astri.webp
+(*) quattro-astri.webp
+(*) cinque-astri.webp
+    sei-astri.webp
+    sette-astri.webp
+(*) otto-astri.webp
+    nove-astri.webp
+    dieci-astri.webp
+(*) paggio-astri.webp
+(*) cavaliere-astri.webp
+    regina-astri.webp
+    re-astri.webp
+
+I testi si inseriscono in deck.minor.json nella directory principale.
+image_ready: true rende visibile una fotografia caricata.
+published: true rende visibili i testi italiani completi.

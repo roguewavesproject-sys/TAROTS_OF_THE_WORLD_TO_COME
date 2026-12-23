@@ -1,4 +1,4 @@
-const CACHE_NAME = "tarocchi-mondo-v1-12-language-style";
+const CACHE_NAME = "tarocchi-mondo-v1-14-astri";
 
 const CORE = [
   "./ambient-player.js",
@@ -35,6 +35,16 @@ self.addEventListener("install", event => {
     await cache.addAll(CORE.map(url => new Request(url, { cache: "reload" })));
 
     await cacheIfAvailable(cache, "./assets/ambient.mp3");
+    await cacheIfAvailable(cache, "./deck.minor.json");
+    try {
+      const response = await cache.match("./deck.minor.json");
+      if (response) {
+        const data = await response.json();
+        await Promise.allSettled((data.cards || [])
+          .filter(card => (card.published === true || card.image_ready === true) && card.image)
+          .map(card => cacheIfAvailable(cache, "./" + card.image.replace(/^\.\//, ""))));
+      }
+    } catch (_) {}
 
     try {
       const deckResponse = await fetch("./deck.json");
@@ -80,6 +90,7 @@ self.addEventListener("fetch", event => {
     url.pathname.endsWith("/grazie.html") ||
     url.pathname.endsWith("/deck.json") ||
     url.pathname.endsWith("/deck.en.json") ||
+    url.pathname.endsWith("/deck.minor.json") ||
     url.pathname.endsWith("/rw-i18n.js") ||
     url.pathname.endsWith("/language.css") ||
     url.pathname.endsWith("/cornice.css");
@@ -92,7 +103,7 @@ self.addEventListener("fetch", event => {
           const cache = await caches.open(CACHE_NAME);
           await cache.put(event.request, fresh.clone());
         }
-        if (!fresh.ok && (url.pathname.endsWith("/language.css") || url.pathname.endsWith("/cornice.css"))) {
+        if (!fresh.ok && (url.pathname.endsWith("/language.css") || url.pathname.endsWith("/cornice.css") || url.pathname.endsWith("/deck.minor.json"))) {
           return (await caches.match(event.request)) || fresh;
         }
         return fresh;

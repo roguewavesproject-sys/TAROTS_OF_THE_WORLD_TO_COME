@@ -1,0 +1,23 @@
+ROGUE WAVES — ARCANI MINORI / SPADE
+
+Cartella tecnica: cards/minori/spade/
+Le fotografie con (*) sono quelle indicate nello screenshot del catalogo.
+
+    asso-spade.webp
+    due-spade.webp
+    tre-spade.webp
+    quattro-spade.webp
+    cinque-spade.webp
+    sei-spade.webp
+    sette-spade.webp
+    otto-spade.webp
+    nove-spade.webp
+    dieci-spade.webp
+    paggio-spade.webp
+    cavaliere-spade.webp
+    regina-spade.webp
+    re-spade.webp
+
+I testi si inseriscono in deck.minor.json nella directory principale.
+image_ready: true rende visibile una fotografia caricata.
+published: true rende visibili i testi italiani completi.

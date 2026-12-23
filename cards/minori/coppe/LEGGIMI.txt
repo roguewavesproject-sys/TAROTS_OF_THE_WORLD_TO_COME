@@ -1,0 +1,23 @@
+ROGUE WAVES — ARCANI MINORI / COPPE
+
+Cartella tecnica: cards/minori/coppe/
+Le fotografie con (*) sono quelle indicate nello screenshot del catalogo.
+
+    asso-coppe.webp
+    due-coppe.webp
+    tre-coppe.webp
+(*) quattro-coppe.webp
+    cinque-coppe.webp
+    sei-coppe.webp
+    sette-coppe.webp
+(*) otto-coppe.webp
+    nove-coppe.webp
+    dieci-coppe.webp
+    paggio-coppe.webp
+    cavaliere-coppe.webp
+    regina-coppe.webp
+(*) re-coppe.webp
+
+I testi si inseriscono in deck.minor.json nella directory principale.
+image_ready: true rende visibile una fotografia caricata.
+published: true rende visibili i testi italiani completi.

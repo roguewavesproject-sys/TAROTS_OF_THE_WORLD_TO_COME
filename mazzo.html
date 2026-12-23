@@ -4,38 +4,160 @@
 :root{color-scheme:dark;--gold:#c69b49;--muted:#96928a;--text:#f0ece3}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#211b13,#090909 45%);color:var(--text);font:16px system-ui,sans-serif;min-height:100vh}main{max-width:1160px;margin:auto;padding:40px 20px 50px}header{text-align:center;margin-bottom:36px}h1{color:var(--gold);font-size:clamp(26px,5vw,48px);text-transform:uppercase;margin:0}h2{color:var(--gold);font-size:clamp(20px,3vw,30px)}.sub{color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-size:12px;line-height:1.6}a,button{color:var(--gold);background:#151515;border:1px solid #8d6d35;border-radius:10px;padding:12px 16px;text-decoration:none;font:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}.back{display:inline-block;margin:18px 0}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:24px 18px}.tile{padding:0;border:0;background:none;text-align:center;min-width:0}.tile img{display:block;width:100%;aspect-ratio:1117/1571;object-fit:contain;border:1px solid #8d6d35;border-radius:10px;background:#080808}.tile span{display:block;margin:10px 0;color:var(--text);font-size:14px}.tile:hover img{outline:1px solid var(--gold)}dialog{width:min(94%,900px);max-height:90dvh;padding:22px;border:1px solid #8d6d35;border-radius:16px;background:#111;color:var(--text);overflow:auto}dialog::backdrop{background:#000c}.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}.detail img{width:100%;height:auto;border-radius:10px;border:1px solid #8d6d35}.detail p{line-height:1.65;white-space:pre-line}.detail h3{color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:.12em;margin-top:24px}.close{display:block;margin:0 0 20px auto}.nav{display:flex;justify-content:space-between;gap:8px;margin-top:24px}.nav button:disabled{opacity:.3;cursor:default}footer{text-align:center;color:var(--muted);margin-top:45px;font-size:12px}#status{text-align:center;color:var(--muted)}@media(max-width:600px){main{padding:30px 14px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.detail{grid-template-columns:1fr}.detail img{max-width:280px;margin:auto}.detail h2{text-align:center}dialog{padding:16px}}
 .rw-logo{display:block;width:90px;height:90px;object-fit:contain;border-radius:50%;margin:0 auto 12px}
 .tile .roman{font:24px Georgia,serif;color:var(--gold);margin:0 0 10px}.tile span:not(.roman){font-family:Georgia,serif;font-size:17px}.arcano{color:var(--gold);font-size:12px;letter-spacing:.2em}.detail h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,42px);margin:8px 0 20px;padding-bottom:14px;border-bottom:1px solid #55452c}.detail h3{border-top:1px solid #39332b;padding-top:14px}.detail h3:first-of-type{border:0;padding-top:0}.detail{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}@media(max-width:600px){.detail{grid-template-columns:1fr}.arcano{text-align:center}.detail img{max-width:100%}}
-</style><link rel="stylesheet" href="./cornice.css"><link rel="stylesheet" href="./language.css"></head><body><main><div class="rw-language" role="group" aria-label="Lingua / Language"><button type="button" lang="it" data-lang="it" aria-label="Italiano" aria-pressed="true">IT</button><button type="button" lang="en" data-lang="en" aria-label="English" aria-pressed="false">EN</button></div><header><h1><span data-en="Explore the deck">Esplora il mazzo</span></h1><p class="sub">Tarocchi del Mondo che verrà // Tarots of the World to come</p><div style="margin:14px auto;text-align:center"><button id="soundToggle" aria-pressed="false" style="min-height:44px;background:#151515;color:#c69b49;border:1px solid #8d6d35;padding:10px 14px;border-radius:10px;cursor:pointer;font:inherit">Suono: off</button></div><nav class="rw-nav" aria-label="Navigazione principale" data-en-aria-label="Main navigation"><a href="./index.html"><span data-en="Readings">Letture</span></a><a href="./mazzo.html" aria-current="page"><span data-en="Explore the deck">Esplora il mazzo</span></a><a href="./progetto.html"><span data-en="The project">Il progetto</span></a></nav></header><p id="status" role="status"><span data-en="Loading the deck…">Caricamento del mazzo…</span></p><section id="gallery" class="gallery" aria-label="Arcani maggiori" data-en-aria-label="Major Arcana"></section><section class="rw-support" aria-label="Sostieni il progetto" data-en-aria-label="Support the project"><h2><span data-en="Support the project">Sostieni il progetto</span></h2><p><span data-en="If you would like to support our artistic research and the creation of new works, you are welcome to make a voluntary contribution to Rogue Waves.">Se desideri sostenere la nostra ricerca artistica e la realizzazione di nuove opere, puoi contribuire liberamente al progetto Rogue Waves.</span></p><a class="rw-support-button" href="https://www.paypal.com/ncp/payment/FLHHK7RY3898N"><span data-en="Support Rogue Waves">Sostieni Rogue Waves</span></a><small><span data-en="Voluntary contribution via PayPal">Contributo volontario tramite PayPal</span></small></section><footer><img class="rw-logo" src="./assets/rogue-waves.jpg" alt="Rogue Waves" width="90" height="90"><span data-en="A Rogue Waves project. All rights reserved.">Un progetto Rogue Waves. Tutti i diritti riservati</span></footer></main>
-<dialog id="modal" aria-labelledby="card-title"><button class="close" id="close"><span data-en="Close ×">Chiudi ×</span></button><div class="detail"><img id="art" alt=""><div><div id="arcano" class="arcano"></div><h2 id="card-title"></h2><h3><span data-en="General description">Descrizione generale</span></h3><p id="description"></p><h3><span data-en="Upright meaning">Significato dritto</span></h3><p id="upright"></p><section id="reverse-section"><h3><span data-en="Reversed meaning">Significato rovesciato</span></h3><p id="reversed"></p></section><p id="always" hidden><span data-en="This card is always drawn upright.">Questa carta viene pescata sempre dritta.</span></p></div></div><nav class="nav" aria-label="Navigazione carte" data-en-aria-label="Card navigation"><button id="prev"><span data-en="← Previous">← Precedente</span></button><button id="next"><span data-en="Next →">Successiva →</span></button></nav></dialog>
+/* Catalogo: sezioni e semi, in continuità con la cornice espositiva */
+[hidden]{display:none!important}
+.deck-sections,.suit-sections{display:flex;justify-content:center;flex-wrap:wrap;gap:7px 20px;margin:0 auto 22px}
+.deck-sections button,.suit-sections button{background:transparent;border:0;border-bottom:1px solid transparent;border-radius:0!important;min-height:44px;padding:8px 10px;color:#b4ad9e;font:18px Georgia,serif;letter-spacing:.025em;white-space:nowrap;box-shadow:none}
+.deck-sections button[aria-pressed="true"],.suit-sections button[aria-pressed="true"]{color:var(--gold);border-bottom-color:var(--gold)}
+.deck-sections button:hover,.suit-sections button:hover{color:var(--gold)}
+.suit-sections{gap:4px 12px;margin:0 auto 12px}
+.suit-sections button{font-size:15px}
+.catalogue-count,.catalogue-note{text-align:center;color:var(--muted);font-size:13px;line-height:1.55;margin:10px auto 23px;max-width:560px}
+.catalogue-note{margin-top:-12px}
+.tile.pending{cursor:default;opacity:1;color:#aaa59a}
+.tile.pending .roman{color:#947b4e}
+.tile.pending .tile-name{color:#aaa59a}
+.pending-face{width:100%;aspect-ratio:1117/1571;display:grid;place-items:center;min-height:0;border:1px solid #947b4e55;border-radius:3px;background:linear-gradient(145deg,#15211e80,#080b0a);color:#947b4e;box-shadow:inset 0 0 0 5px #090b0b80;font:16px Georgia,serif}
+.pending-face span{margin:0;color:#947b4e;letter-spacing:.12em;font-size:clamp(21px,4vw,36px)}
+.pending-face.missing{font-size:12px;padding:12px;text-align:center;letter-spacing:.03em}
+#art-error{padding:24px;color:var(--muted);text-align:center;border:1px solid #947b4e88;margin:0}
+#translation-note{color:var(--muted);font-size:13px;margin-top:0}
+@media(max-width:600px){.deck-sections{gap:4px 8px}.deck-sections button{font-size:16px;padding:8px 7px}.suit-sections{gap:2px 6px}.suit-sections button{padding:8px 7px;font-size:14px}.catalogue-count,.catalogue-note{font-size:12px}.pending-face span{font-size:28px}}
+.tile .tile-pending-text{display:block;color:var(--muted);font:11px system-ui,sans-serif;margin:4px 0 0;letter-spacing:.025em}#pending-text{color:var(--muted);font-size:15px;line-height:1.6}</style><link rel="stylesheet" href="./cornice.css"><link rel="stylesheet" href="./language.css"></head><body><main><div class="rw-language" role="group" aria-label="Lingua / Language"><button type="button" lang="it" data-lang="it" aria-label="Italiano" aria-pressed="true">IT</button><button type="button" lang="en" data-lang="en" aria-label="English" aria-pressed="false">EN</button></div><header><h1><span data-en="Explore the deck">Esplora il mazzo</span></h1><p class="sub">Tarocchi del Mondo che verrà // Tarots of the World to come</p><div style="margin:14px auto;text-align:center"><button id="soundToggle" aria-pressed="false" style="min-height:44px;background:#151515;color:#c69b49;border:1px solid #8d6d35;padding:10px 14px;border-radius:10px;cursor:pointer;font:inherit">Suono: off</button></div><nav class="rw-nav" aria-label="Navigazione principale" data-en-aria-label="Main navigation"><a href="./index.html"><span data-en="Readings">Letture</span></a><a href="./mazzo.html" aria-current="page"><span data-en="Explore the deck">Esplora il mazzo</span></a><a href="./progetto.html"><span data-en="The project">Il progetto</span></a></nav></header><div class="deck-sections" role="group" aria-label="Sezione del mazzo" data-en-aria-label="Deck section">
+<button id="major-tab" type="button" aria-pressed="true"><span data-en="Major Arcana">Arcani Maggiori</span></button>
+<button id="minor-tab" type="button" aria-pressed="false"><span data-en="Minor Arcana">Arcani Minori</span></button>
+</div>
+<div id="minor-controls" hidden>
+<div class="suit-sections" role="group" aria-label="Semi" data-en-aria-label="Suits">
+<button id="suit-bastoni" type="button" aria-pressed="true"><span data-en="Wands">Bastoni</span></button>
+<button id="suit-coppe" type="button" aria-pressed="false"><span data-en="Cups">Coppe</span></button>
+<button id="suit-spade" type="button" aria-pressed="false"><span data-en="Swords">Spade</span></button>
+<button id="suit-denari" type="button" aria-pressed="false"><span data-en="Stars">Astri</span></button>
+</div>
+</div>
+<p id="status" class="catalogue-count" role="status">Caricamento del mazzo…</p>
+<p id="minor-note" class="catalogue-note" hidden><span data-en="The cards still in progress will appear here as the project develops.">Le carte ancora in lavorazione saranno pubblicate qui man mano che il progetto prenderà forma.</span></p>
+<section id="gallery" class="gallery" aria-label="Arcani maggiori"></section><section class="rw-support" aria-label="Sostieni il progetto" data-en-aria-label="Support the project"><h2><span data-en="Support the project">Sostieni il progetto</span></h2><p><span data-en="If you would like to support our artistic research and the creation of new works, you are welcome to make a voluntary contribution to Rogue Waves.">Se desideri sostenere la nostra ricerca artistica e la realizzazione di nuove opere, puoi contribuire liberamente al progetto Rogue Waves.</span></p><a class="rw-support-button" href="https://www.paypal.com/ncp/payment/FLHHK7RY3898N"><span data-en="Support Rogue Waves">Sostieni Rogue Waves</span></a><small><span data-en="Voluntary contribution via PayPal">Contributo volontario tramite PayPal</span></small></section><footer><img class="rw-logo" src="./assets/rogue-waves.jpg" alt="Rogue Waves" width="90" height="90"><span data-en="A Rogue Waves project. All rights reserved.">Un progetto Rogue Waves. Tutti i diritti riservati</span></footer></main>
+<dialog id="modal" aria-labelledby="card-title"><button class="close" id="close"><span data-en="Close ×">Chiudi ×</span></button><div class="detail"><img id="art" alt=""><p id="art-error" hidden><span data-en="Image unavailable">Immagine non disponibile</span></p><div><div id="arcano" class="arcano"></div><h2 id="card-title"></h2><p id="pending-text" hidden><span data-en="The description and meanings are still in progress.">Descrizione e significati ancora in lavorazione.</span></p><div id="card-texts"><p id="translation-note" hidden><span data-en="The English translation of this card is not yet available. Missing passages are shown in Italian.">La traduzione inglese di questa carta non è ancora disponibile. I passaggi mancanti sono mostrati in italiano.</span></p><h3><span data-en="General description">Descrizione generale</span></h3><p id="description"></p><h3><span data-en="Upright meaning">Significato dritto</span></h3><p id="upright"></p><section id="reverse-section"><h3><span data-en="Reversed meaning">Significato rovesciato</span></h3><p id="reversed"></p></section><p id="always" hidden><span data-en="This card is always drawn upright.">Questa carta viene pescata sempre dritta.</span></p></div></div></div><nav class="nav" aria-label="Navigazione carte" data-en-aria-label="Card navigation"><button id="prev"><span data-en="← Previous">← Precedente</span></button><button id="next"><span data-en="Next →">Successiva →</span></button></nav></dialog>
 <script src="./rw-i18n.js"></script><script>
-const $=id=>document.getElementById(id);let cards=[],current=0;const modal=$('modal');const roman=n=>['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'][n]??String(n);
-function show(i){current=i;const c=RW.card(cards[i]);$('art').src=c.image;$('art').alt=c.name;$('arcano').textContent=RW.t('ARCANO ','ARCANUM ')+roman(c.id);$('card-title').textContent=c.name;for(const key of ['description','upright','reversed'])$(key).textContent=c[key]||'';$('reverse-section').hidden=!!c.always_upright;$('always').hidden=!c.always_upright;$('prev').disabled=i===0;$('next').disabled=i===cards.length-1;if(!modal.open)modal.showModal();modal.scrollTop=0;}
-$('close').onclick=()=>modal.close();$('prev').onclick=()=>show(current-1);$('next').onclick=()=>show(current+1);modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();}});
-let state='loading',englishAvailable=true;
-function renderGallery(){
-  $('gallery').textContent='';
-  if(state==='loading'){$('status').hidden=false;$('status').textContent=RW.t('Caricamento del mazzo…','Loading the deck…');return;}
-  if(state==='error'){$('status').hidden=false;$('status').textContent=RW.t('Impossibile caricare il mazzo. Riprova ricaricando la pagina.','Unable to load the deck. Please reload the page.');return;}
-  cards.forEach((card,i)=>{
-    const c=RW.card(card),b=document.createElement('button');
-    b.className='tile';b.type='button';
-    const img=document.createElement('img');img.src=c.image;img.alt=c.name;img.loading='lazy';
-    const label=document.createElement('span');label.textContent=c.name;
-    const num=document.createElement('span');num.className='roman';num.textContent=roman(c.id);
-    b.append(num,img,label);b.onclick=()=>show(i);$('gallery').append(b);
-  });
-  const missing=!englishAvailable && RW.lang()==='en';
-  $('status').hidden=!missing;
-  if(missing)$('status').textContent='English card texts unavailable.';
+const $=id=>document.getElementById(id);
+const modal=$('modal');
+const roman=n=>['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'][n]??String(n);
+const suits={bastoni:['Bastoni','Wands'],coppe:['Coppe','Cups'],spade:['Spade','Swords'],denari:['Astri','Stars']};
+const rankMark=n=>n<=10?(n===1?'A':String(n)):RW.lang()==='en'?['Page','Knight','Queen','King'][n-11]:['Paggio','Cav.','Regina','Re'][n-11];
+let group='major',suit='bastoni',major=[],minor=[],available=[],current=0;
+let majorState='loading',minorState='loading',englishAvailable=true;
+const hasText=v=>typeof v==='string' && v.trim().length>0;
+function complete(c){
+  return c.published===true && hasText(c.image) && hasText(c.name) &&
+    hasText(c.description) && hasText(c.upright) && (c.always_upright===true || hasText(c.reversed));
 }
-document.addEventListener('rw-language-change',()=>{
-  renderGallery();
-  if(modal.open)show(current);
+function visiblePhoto(c){return (c.image_ready===true || complete(c)) && hasText(c.image);}
+function localized(c){
+  if(group==='major')return RW.card(c);
+  if(RW.lang()!=='en')return c;
+  const fields=['name','description','upright','reversed'];
+  const result={...c};
+  fields.forEach(key=>{if(hasText(c[key+'_en']))result[key]=c[key+'_en'];});
+  return result;
+}
+function hasEnglish(c){
+  return ['name','description','upright'].concat(c.always_upright?[]:['reversed']).every(key=>hasText(c[key+'_en']));
+}
+function show(i){
+  if(i<0 || i>=available.length)return;
+  current=i;
+  const source=available[i],c=localized(source);
+  $('art').hidden=false;$('art-error').hidden=true;$('art').alt=c.name;$('art').src=c.image;
+  $('arcano').textContent=group==='major'
+    ? RW.t('ARCANO ','ARCANUM ')+roman(c.id)
+    : RW.t(suits[c.suit][0],suits[c.suit][1]).toUpperCase();
+  $('card-title').textContent=c.name;
+  const textsReady=group==='major'||complete(source);
+  $('card-texts').hidden=!textsReady;$('pending-text').hidden=textsReady;
+  for(const key of ['description','upright','reversed'])$(key).textContent=c[key]||'';
+  $('translation-note').hidden=!(textsReady && group==='minor' && RW.lang()==='en' && !hasEnglish(source));
+  $('reverse-section').hidden=!!c.always_upright;$('always').hidden=!c.always_upright;
+  $('prev').disabled=i===0;$('next').disabled=i===available.length-1;
+  if(!modal.open)modal.showModal();modal.scrollTop=0;
+}
+$('art').addEventListener('error',()=>{$('art').hidden=true;$('art-error').hidden=false;});
+$('close').onclick=()=>modal.close();
+$('prev').onclick=()=>show(current-1);
+$('next').onclick=()=>show(current+1);
+modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();}});
+function switchGroup(value){
+  if(modal.open)modal.close();
+  group=value;current=0;renderGallery();
+}
+$('major-tab').onclick=()=>switchGroup('major');
+$('minor-tab').onclick=()=>switchGroup('minor');
+Object.keys(suits).forEach(key=>{
+  $('suit-'+key).onclick=()=>{if(modal.open)modal.close();suit=key;current=0;renderGallery();};
 });
-(async()=>{try{
-  const r=await fetch('./deck.json');if(!r.ok)throw Error();
-  const data=await r.json();cards=[...data.cards].sort((a,b)=>a.id-b.id);
-  englishAvailable=await RW.loadEnglish();state='ready';
-}catch(e){state='error';}
-renderGallery();})();
+function renderGallery(){
+  const gallery=$('gallery');gallery.textContent='';
+  $('major-tab').setAttribute('aria-pressed',String(group==='major'));
+  $('minor-tab').setAttribute('aria-pressed',String(group==='minor'));
+  $('minor-controls').hidden=group!=='minor';
+  $('minor-note').hidden=true;
+  Object.keys(suits).forEach(key=>$('suit-'+key).setAttribute('aria-pressed',String(suit===key)));
+  const state=group==='major'?majorState:minorState;
+  const status=$('status');status.hidden=false;
+  gallery.setAttribute('aria-label',group==='major'?RW.t('Arcani maggiori','Major Arcana'):RW.t(suits[suit][0],suits[suit][1]));
+  if(state==='loading'){status.textContent=RW.t('Caricamento del mazzo…','Loading the deck…');available=[];return;}
+  if(state==='error'){status.textContent=RW.t('Impossibile caricare questa sezione. Riprova ricaricando la pagina.','Unable to load this section. Please reload the page.');available=[];return;}
+  const cards=group==='major'?major:minor.filter(c=>c.suit===suit).sort((a,b)=>a.rank-b.rank);
+  available=group==='major'?cards:cards.filter(visiblePhoto);
+  const missing=group==='major' && !englishAvailable && RW.lang()==='en';
+  status.textContent=group==='major'
+    ? RW.t(cards.length+' Arcani Maggiori',cards.length+' Major Arcana')+(missing?' · English card texts unavailable.':'')
+    : RW.t(available.length+' di '+cards.length+' carte visibili · '+cards.filter(complete).length+' schede complete',available.length+' of '+cards.length+' cards visible · '+cards.filter(complete).length+' complete entries');
+  $('minor-note').hidden=group!=='minor' || available.length===cards.length;
+  cards.forEach(source=>{
+    const c=localized(source),ready=group==='major'||visiblePhoto(source);
+    const tile=document.createElement(ready?'button':'div');
+    tile.className='tile'+(ready?'':' pending');
+    const num=document.createElement('span');num.className='roman';
+    num.textContent=group==='major'?roman(c.id):rankMark(c.rank);
+    const label=document.createElement('span');label.className='tile-name';label.textContent=c.name;
+    if(ready){
+      tile.type='button';
+      tile.setAttribute('aria-label',c.name);
+      const img=document.createElement('img');img.src=c.image;img.alt=c.name;img.loading='lazy';
+      img.addEventListener('error',()=>{const fallback=document.createElement('div');fallback.className='pending-face missing';fallback.textContent=RW.t('Immagine non disponibile','Image unavailable');img.replaceWith(fallback);});
+      tile.append(num,img,label);
+      if(group==='minor' && !complete(source)){const note=document.createElement('span');note.className='tile-pending-text';note.textContent=RW.t('Testi in lavorazione','Texts in progress');tile.append(note);}
+      tile.onclick=()=>show(available.indexOf(source));
+    }else{
+      tile.setAttribute('aria-label',c.name+' · '+RW.t('In lavorazione','In progress'));
+      const face=document.createElement('div');face.className='pending-face';
+      const mark=document.createElement('span');mark.textContent='—';mark.setAttribute('aria-hidden','true');
+      face.append(mark);tile.append(num,face,label);
+    }
+    gallery.append(tile);
+  });
+}
+document.addEventListener('rw-language-change',()=>{renderGallery();if(modal.open)show(current);});
+async function loadMajor(){
+  try{
+    const r=await fetch('./deck.json');if(!r.ok)throw Error();
+    const data=await r.json();if(!Array.isArray(data.cards))throw Error();
+    major=[...data.cards].sort((a,b)=>a.id-b.id);
+    englishAvailable=await RW.loadEnglish();majorState='ready';
+  }catch(e){majorState='error';}
+  if(group==='major')renderGallery();
+}
+async function loadMinor(){
+  try{
+    const r=await fetch('./deck.minor.json');if(!r.ok)throw Error();
+    const data=await r.json();if(!Array.isArray(data.cards))throw Error();
+    minor=data.cards.filter(c=>c && Object.prototype.hasOwnProperty.call(suits,c.suit) && Number.isInteger(c.rank) && c.rank>=1 && c.rank<=14);
+    minorState='ready';
+  }catch(e){minorState='error';}
+  if(group==='minor')renderGallery();
+}
+renderGallery();loadMajor();loadMinor();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+
 </script><script src="./ambient-player.js"></script></body></html>

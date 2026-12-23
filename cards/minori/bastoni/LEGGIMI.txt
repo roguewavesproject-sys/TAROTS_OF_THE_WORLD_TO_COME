@@ -1,0 +1,23 @@
+ROGUE WAVES — ARCANI MINORI / BASTONI
+
+Cartella tecnica: cards/minori/bastoni/
+Le fotografie con (*) sono quelle indicate nello screenshot del catalogo.
+
+(*) asso-bastoni.webp
+(*) due-bastoni.webp
+    tre-bastoni.webp
+    quattro-bastoni.webp
+    cinque-bastoni.webp
+    sei-bastoni.webp
+    sette-bastoni.webp
+    otto-bastoni.webp
+    nove-bastoni.webp
+(*) dieci-bastoni.webp
+    paggio-bastoni.webp
+    cavaliere-bastoni.webp
+    regina-bastoni.webp
+    re-bastoni.webp
+
+I testi si inseriscono in deck.minor.json nella directory principale.
+image_ready: true rende visibile una fotografia caricata.
+published: true rende visibili i testi italiani completi.
