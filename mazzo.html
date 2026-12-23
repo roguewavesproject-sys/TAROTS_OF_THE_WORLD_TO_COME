@@ -108,10 +108,8 @@ function renderGallery(){
   const cards=group==='major'?major:minor.filter(c=>c.suit===suit).sort((a,b)=>a.rank-b.rank);
   available=group==='major'?cards:cards.filter(visiblePhoto);
   const missing=group==='major' && !englishAvailable && RW.lang()==='en';
-  status.textContent=group==='major'
-    ? RW.t(cards.length+' Arcani Maggiori',cards.length+' Major Arcana')+(missing?' · English card texts unavailable.':'')
-    : '';
-  status.hidden=group==='minor';
+  status.textContent=missing?'English card texts unavailable.':'';
+  status.hidden=!missing;
   cards.forEach(source=>{
     const c=localized(source),ready=group==='major'||visiblePhoto(source);
     const tile=document.createElement(ready?'button':'div');
