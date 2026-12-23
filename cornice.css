@@ -21,3 +21,55 @@ footer,.project-credit{border-top:1px solid #947b4e55;padding-top:25px;margin-to
 @media(max-width:600px){main{margin:8px 0;padding-left:18px;padding-right:18px}main:before{inset:0 5px;background-size:65px 65px,65px 65px}header{padding-bottom:16px}.rw-nav{gap:4px 14px;margin-top:16px}.rw-nav a{font-size:14px}.gallery{gap:20px 12px}.sub{letter-spacing:.09em}}
 
 .rw-support{text-align:center;margin:35px auto 0;padding:26px 16px 8px;border-top:1px solid #947b4e55;max-width:760px}.rw-support h2{font:400 25px Georgia,serif;color:var(--gold);margin:0 0 14px}.rw-support p{font:15px/1.7 system-ui,sans-serif;color:var(--text);margin:0 auto 20px;max-width:580px}.rw-support-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 20px;border:1px solid var(--gold);border-radius:4px;background:#101817;color:var(--gold);text-decoration:none;font:16px Georgia,serif}.rw-support-button:hover{background:#19312e}.rw-support-button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}.rw-support small{display:block;color:var(--muted);margin-top:12px;font-size:12px}
+
+/* Rogue Waves — discreet bilingual switch */
+.rw-language {
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:0;
+  margin:0 0 4px;
+  position:relative;
+  z-index:2;
+}
+.rw-language button {
+  position:relative;
+  min-width:44px;
+  min-height:44px;
+  margin:0;
+  padding:0 9px;
+  font:12px Georgia,serif;
+  letter-spacing:.09em;
+  color:#b4ad9e;
+  background:transparent;
+  border:0;
+  border-radius:0!important;
+  box-shadow:none;
+  transform:none!important;
+}
+.rw-language button:first-child::after {
+  content:"/";
+  position:absolute;
+  right:-3px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#947b4e;
+  font-weight:normal;
+  pointer-events:none;
+}
+.rw-language button[aria-pressed="true"] {
+  color:#e5c78b;
+  text-decoration:underline;
+  text-underline-offset:5px;
+  text-decoration-thickness:1px;
+}
+.rw-language button:hover {
+  color:#e5c78b;
+  background:transparent;
+}
+.rw-language button:focus-visible {
+  outline:1px solid #c9a56a;
+  outline-offset:-5px;
+}
+.meaning-text{white-space:pre-line}
+.card-shell.revealed .meaning{max-height:2000px;overflow:visible}

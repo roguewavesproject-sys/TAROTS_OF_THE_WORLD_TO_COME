@@ -1,4 +1,4 @@
-const CACHE_NAME = "tarocchi-mondo-v1-11-bilingual";
+const CACHE_NAME = "tarocchi-mondo-v1-12-language-style";
 
 const CORE = [
   "./ambient-player.js",
@@ -32,7 +32,7 @@ async function cacheIfAvailable(cache, url) {
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(CORE);
+    await cache.addAll(CORE.map(url => new Request(url, { cache: "reload" })));
 
     await cacheIfAvailable(cache, "./assets/ambient.mp3");
 
@@ -81,7 +81,8 @@ self.addEventListener("fetch", event => {
     url.pathname.endsWith("/deck.json") ||
     url.pathname.endsWith("/deck.en.json") ||
     url.pathname.endsWith("/rw-i18n.js") ||
-    url.pathname.endsWith("/language.css");
+    url.pathname.endsWith("/language.css") ||
+    url.pathname.endsWith("/cornice.css");
 
   if (isAppData) {
     event.respondWith((async () => {
@@ -90,6 +91,9 @@ self.addEventListener("fetch", event => {
         if (fresh && fresh.ok) {
           const cache = await caches.open(CACHE_NAME);
           await cache.put(event.request, fresh.clone());
+        }
+        if (!fresh.ok && (url.pathname.endsWith("/language.css") || url.pathname.endsWith("/cornice.css"))) {
+          return (await caches.match(event.request)) || fresh;
         }
         return fresh;
       } catch (_) {
