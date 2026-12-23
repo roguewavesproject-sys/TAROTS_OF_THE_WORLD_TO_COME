@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Tarocchi">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<title>Tarocchi del Mondo che verrà</title>
+<title>Tarocchi del Mondo che verrà</title><meta name="rw-title-en" content="Tarots of the World to come">
 <style>
 :root{
   --bg:#090909; --panel:rgba(20,20,20,.90); --text:#f0ece3;
@@ -249,51 +249,64 @@ button:hover{border-color:var(--gold2);background:#1c1a17;transform:translateY(-
 .catalog-link{display:block;width:fit-content;margin:18px auto 0;padding:11px 20px;border:1px solid var(--gold2);border-radius:10px;color:var(--gold);text-decoration:none;text-align:center;background:#151515}.catalog-link:hover{background:#242017}
 .rw-logo{display:block;width:90px;height:90px;object-fit:contain;border-radius:50%;margin:0 auto 12px}
 </style>
-<link rel="stylesheet" href="./cornice.css"></head>
+<link rel="stylesheet" href="./cornice.css"><link rel="stylesheet" href="./language.css"></head>
 <body>
-<main>
+<main><div class="rw-language" role="group" aria-label="Lingua / Language"><button type="button" lang="it" data-lang="it" aria-label="Italiano" aria-pressed="true">IT</button><button type="button" lang="en" data-lang="en" aria-label="English" aria-pressed="false">EN</button></div>
 <header>
   <h1 id="deckTitle">Tarocchi del Mondo che verrà</h1>
   <div class="sub">Tarocchi del Mondo che verrà // Tarots of the World to come</div>
-<nav class="rw-nav" aria-label="Navigazione principale"><a href="./index.html" aria-current="page">Letture</a><a href="./mazzo.html">Esplora il mazzo</a><a href="./progetto.html">Il progetto</a></nav></header>
+<nav class="rw-nav" aria-label="Navigazione principale" data-en-aria-label="Main navigation"><a href="./index.html" aria-current="page"><span data-en="Readings">Letture</span></a><a href="./mazzo.html"><span data-en="Explore the deck">Esplora il mazzo</span></a><a href="./progetto.html"><span data-en="The project">Il progetto</span></a></nav></header>
 
 <div class="controls">
-  <button id="single" class="primary">Carta singola</button>
-  <button id="fourSpread" class="primary">Stesa 4 carte</button>
-  <button id="reset">Azzera</button>
+  <button id="single" class="primary"><span data-en="Single card">Carta singola</span></button>
+  <button id="fourSpread" class="primary"><span data-en="Four-card spread">Stesa 4 carte</span></button>
+  <button id="reset"><span data-en="Reset">Azzera</span></button>
   <button id="soundToggle" aria-pressed="false">Suono: off</button>
-  <span class="status" id="status">Pronto</span>
+  <span class="status" id="status"><span data-en="Ready">Pronto</span></span>
 </div>
 
-<div id="instruction" class="instruction">Clicca su una carta per rivelarla</div>
+<div id="instruction" class="instruction"><span data-en="Tap a card to reveal it">Clicca su una carta per rivelarla</span></div>
 
 <div id="result"></div>
 
-<div class="footer-note">Quale futuro è possibile immaginare?</div>
-<section class="rw-support" aria-label="Sostieni il progetto"><h2>Sostieni il progetto</h2><p>Se desideri sostenere la nostra ricerca artistica e la realizzazione di nuove opere, puoi contribuire liberamente al progetto Rogue Waves.</p><a class="rw-support-button" href="https://www.paypal.com/ncp/payment/FLHHK7RY3898N">Sostieni Rogue Waves</a><small>Contributo volontario tramite PayPal</small></section><div class="project-credit"><img class="rw-logo" src="./assets/rogue-waves.jpg" alt="Rogue Waves" width="90" height="90">Un progetto Rogue Waves. Tutti i diritti riservati</div>
+<div class="footer-note"><span data-en="What future can we imagine?">Quale futuro è possibile immaginare?</span></div>
+<section class="rw-support" aria-label="Sostieni il progetto" data-en-aria-label="Support the project"><h2><span data-en="Support the project">Sostieni il progetto</span></h2><p><span data-en="If you would like to support our artistic research and the creation of new works, you are welcome to make a voluntary contribution to Rogue Waves.">Se desideri sostenere la nostra ricerca artistica e la realizzazione di nuove opere, puoi contribuire liberamente al progetto Rogue Waves.</span></p><a class="rw-support-button" href="https://www.paypal.com/ncp/payment/FLHHK7RY3898N"><span data-en="Support Rogue Waves">Sostieni Rogue Waves</span></a><small><span data-en="Voluntary contribution via PayPal">Contributo volontario tramite PayPal</span></small></section><div class="project-credit"><img class="rw-logo" src="./assets/rogue-waves.jpg" alt="Rogue Waves" width="90" height="90"><span data-en="A Rogue Waves project. All rights reserved.">Un progetto Rogue Waves. Tutti i diritti riservati</span></div>
 </main>
 
-<script>
+<script src="./rw-i18n.js"></script><script>
 let deckData=null;
 
 let audioCtx=null;
 
+let deckState="loading", englishAvailable=true;
+function updateDeckStatus(){
+  const status=document.getElementById("status");
+  if(deckState==="error"){status.textContent=RW.t("Errore caricamento mazzo","Error loading the deck");return;}
+  if(deckState==="loading"){status.textContent=RW.t("Caricamento del mazzo…","Loading the deck…");return;}
+  const title=RW.deckTitle(deckData.deck_name||"Tarocchi del Mondo che verrà");
+  document.getElementById("deckTitle").textContent=title;
+  document.title=title;
+  status.textContent=title+" · v"+(deckData.version||"1.0")+
+    (!englishAvailable && RW.lang()==="en"?" · English card texts unavailable":"");
+}
 async function loadDeck(){
+  updateDeckStatus();
   try{
     const r=await fetch("deck.json");
     if(!r.ok) throw new Error("deck.json non trovato");
     deckData=await r.json();
-    if(deckData.deck_name){
-      document.getElementById("deckTitle").textContent=deckData.deck_name;
-      document.title=deckData.deck_name;
-    }
-    document.getElementById("status").textContent=
-      `${deckData.deck_name||"Mazzo"} · v${deckData.version||"1.0"}`;
+    englishAvailable=await RW.loadEnglish();
+    deckState="ready";
   }catch(e){
-    document.getElementById("status").textContent="Errore caricamento mazzo";
+    deckState="error";
     document.getElementById("result").innerHTML="";
   }
+  updateDeckStatus();
 }
+document.addEventListener("rw-language-change",()=>{
+  updateDeckStatus();
+  document.querySelectorAll(".card-shell").forEach(shell=>{if(shell.refreshLanguage)shell.refreshLanguage();});
+});
 
 function secureRandomInt(max){
   if(max<=0) return 0;
@@ -313,7 +326,7 @@ function shuffledCopy(arr){
 }
 
 function drawSpecific(n,mode="single"){
-  if(!deckData) return;
+  if(!deckData || deckState!=="ready") return;
   n=Math.max(1,Math.min(n,deckData.cards.length));
   const picked=shuffledCopy(deckData.cards).slice(0,n).map(card=>({
     ...card,
@@ -360,7 +373,7 @@ function drawSpecific(n,mode="single"){
     if(c.isReversed) img.classList.add("reversed");
     img.onerror=()=>{
       img.removeAttribute("src");
-      img.alt="Immagine mancante: "+c.image;
+      img.alt=RW.t("Immagine mancante: ","Missing image: ")+c.image;
     };
     front.appendChild(img);
 
@@ -380,30 +393,40 @@ function drawSpecific(n,mode="single"){
     const meaning=document.createElement("div");
     meaning.className="meaning";
 
-    const sections=[
-      ["Descrizione generale", c.description || ""],
-      [c.isReversed ? "Significato rovesciato" : "Significato dritto",
-       c.isReversed ? (c.reversed || "") : (c.upright || "")]
-    ];
-
-    sections.forEach(([label,text])=>{
-      const section=document.createElement("div");
-      section.className="meaning-section";
-      const lab=document.createElement("div");
-      lab.className="meaning-label";
-      lab.textContent=label;
-      const txt=document.createElement("div");
-      txt.className="meaning-text";
-      txt.textContent=text;
-      section.append(lab,txt);
-      meaning.appendChild(section);
-    });
-
-
+    function refreshLanguage(){
+      const translated=RW.card(c);
+      name.textContent=String(c.id).padStart(2,"0")+" · "+translated.name;
+      orient.textContent=c.isReversed?RW.t("Rovesciata","Reversed"):RW.t("Dritta","Upright");
+      backImg.alt=RW.t("Dorso della carta","Card back");
+      img.alt=translated.name;
+      button.setAttribute("aria-label",shell.classList.contains("revealed")
+        ? translated.name+", "+orient.textContent
+        : RW.t("Rivela la carta ","Reveal card ")+(index+1));
+      meaning.innerHTML="";
+      const sections=[
+        [RW.t("Descrizione generale","General description"), translated.description||""],
+        [c.isReversed?RW.t("Significato rovesciato","Reversed meaning"):RW.t("Significato dritto","Upright meaning"),
+         c.isReversed?(translated.reversed||""):(translated.upright||"")]
+      ];
+      sections.forEach(([label,text])=>{
+        const section=document.createElement("div");
+        section.className="meaning-section";
+        const lab=document.createElement("div");
+        lab.className="meaning-label";
+        lab.textContent=label;
+        const txt=document.createElement("div");
+        txt.className="meaning-text";
+        txt.textContent=text;
+        section.append(lab,txt);
+        meaning.appendChild(section);
+      });
+    }
+    shell.refreshLanguage=refreshLanguage;
+    refreshLanguage();
     button.addEventListener("click",()=>{
       if(shell.classList.contains("revealed")) return;
       shell.classList.add("revealed");
-      button.setAttribute("aria-label",`${c.name}, ${c.isReversed?"rovesciata":"dritta"}`);
+      refreshLanguage();
     });
 
     shell.append(button,meta,meaning);

@@ -1,4 +1,4 @@
-const CACHE_NAME = "tarocchi-mondo-v1-10-sostegno";
+const CACHE_NAME = "tarocchi-mondo-v1-11-bilingual";
 
 const CORE = [
   "./ambient-player.js",
@@ -12,6 +12,9 @@ const CORE = [
   "./grazie.html",
   "./assets/rogue-waves.jpg",
   "./deck.json",
+  "./deck.en.json",
+  "./rw-i18n.js",
+  "./language.css",
   "./manifest.webmanifest",
   "./assets/dorso_tarocchi.jpg",
   "./icons/icon-192.png",
@@ -75,7 +78,10 @@ self.addEventListener("fetch", event => {
     url.pathname.endsWith("/mazzo.html") ||
     url.pathname.endsWith("/progetto.html") ||
     url.pathname.endsWith("/grazie.html") ||
-    url.pathname.endsWith("/deck.json");
+    url.pathname.endsWith("/deck.json") ||
+    url.pathname.endsWith("/deck.en.json") ||
+    url.pathname.endsWith("/rw-i18n.js") ||
+    url.pathname.endsWith("/language.css");
 
   if (isAppData) {
     event.respondWith((async () => {

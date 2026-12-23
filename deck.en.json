@@ -1,0 +1,159 @@
+{
+  "deck_name": "Tarots of the World to come",
+  "cards": [
+    {
+      "id": 0,
+      "name": "The Fool",
+      "description": "The fool, the madman, the jester (hence the depiction of the butterfly bearing that name) represents the beginning of a journey. We can decide how to approach our lives: without a care, with a detailed guide to the journey ahead, in a straight line or entirely at random. We are the makers of our own destiny, alone or with fellow travellers. Our starting point is the situation depicted in The World, but our destiny is still unwritten: a blank page on which to plan and narrate our journey.",
+      "upright": "A thousand paths lie before us.",
+      "reversed": "We cannot choose, distracted by new beginnings or lacking a long-term vision."
+    },
+    {
+      "id": 1,
+      "name": "The Magician",
+      "description": "With The Fool, we have become aware that we are the makers of our own destiny. We are the artists and artisans of creation: we shape our lives in the image and likeness of our desires and ambitions. Yet we must not forget that we are one with the world we inhabit: a coexistence and cohabitation of human nature, non-human nature and the artificial. Finding a non-predatory balance within a finite system is the greatest challenge we are called upon to face. We have tamed fire, split atoms, harnessed the power of the stars and reached seemingly insurmountable boundaries. As heirs to a misshapen god, we are the crucible of creation.",
+      "upright": "We are the makers of our own destiny, creators of lives lived.",
+      "reversed": "We build and abandon projects, unable to kindle a spark."
+    },
+    {
+      "id": 2,
+      "name": "The High Priestess",
+      "description": "The Papess, the Priestess, the Shaman, the Sacred Feminine, the Goddess, stands between good and evil, negative and positive, man and woman. She is the practitioner of Magic who makes her way between opposites, urging us to follow instinct rather than reason. The High Priestess is a conduit to the transcendent and the spiritual, expressed through technology in the Bluetooth headphones and through the symbol of the apple, the forbidden fruit of knowledge brought to humankind as a gift by woman.",
+      "upright": "There is balance within us, without prejudice or fear of what we do not know.",
+      "reversed": "We cannot truly understand what surrounds us, barricaded within our own convictions."
+    },
+    {
+      "id": 3,
+      "name": "The Empress",
+      "description": "The mantis is the quintessential matriarch. Queen and predator, a fearsome lover and an archetype of radical, ruthless female independence. The orchid mantis, with its seductive colours and sensual movements, embodies complete control over its own sexuality and reproduction (a concept echoed by the sex toy), taken to the extreme of dominating or erasing the male figure. The Empress is Venus, but also Inanna, the union of love, sex and war. Like The Emperor, hers is a card of temporal power, of absolute dominion, poised between authority and authoritarianism. Where power becomes radicalised, there is no progress or change, only a shift in perspective.",
+      "upright": "I exercise a power different from the established one, but is it truly different?",
+      "reversed": "Through my awareness, I change the status quo."
+    },
+    {
+      "id": 4,
+      "name": "The Emperor",
+      "description": "The Emperor represents the new symbols of power in our time, the regalia of empire. In place of the sceptre, the imperial sword and its scabbard, we find contemporary expressions of domination: the military apparatus, satellite and computer systems and, finally, an unspecified flag, a banner of national borders and new conquests. The skull of an emperor penguin, into which the flag is metaphorically planted, represents the sacrificial victim of a predatory system and is also a reminder of the fate awaiting every living being as a result of this limitless conquest. The wise Emperor knows that infinite growth is a myth and that survival depends on cycles in balance. We must replace instruments of oppression with long-term, global cooperation.",
+      "upright": "I impose my authority without questioning myself.",
+      "reversed": "Aware of the flaws in the system, I use my privileges to change the world around me."
+    },
+    {
+      "id": 5,
+      "name": "The Hierophant",
+      "description": "Alongside temporal power stands spiritual power, which governs body and mind in equal measure. He is the shaman, the priest, the teacher, embodying the role of psychopomp between the material and the immaterial. His gaze sees the invisible, and through him we touch infinity. But power corrupts. The male priestly figure, the earthly intermediary with the divine, elevates himself into a system of priestly rule.\nOr, at the extreme, he becomes God himself, father and master of all humanity and guardian of the supreme truth. The flag unites everyone under a single way of thinking, the primordial idea that admits no contradiction. The Hierophant invites us to distrust gilded idols, false prophets and artificial oracles.",
+      "upright": "I regard my beliefs and convictions as the only truth.",
+      "reversed": "I remain open to listening and broaden my horizons."
+    },
+    {
+      "id": 6,
+      "name": "The Lovers",
+      "description": "The Lovers embodies the hope carried by the Tarots of the World to come: coexistence between the natural and the artificial, the embrace of nature and technology. The agapanthus, the flower of love, represents the unconditional love the planet continues to give us, even though we live in the Anthropocene, in an age of human dominion over nature as a divine mandate. Yet a new way of living in balance is possible. This glitch in the system, this flower still able to grow in an urbanised landscape, becomes a symbol of hope and rebirth. A future in which humanity, the environment and other living species can exist in harmony is something we can dream of, not a mere utopia but a tangible possibility.",
+      "upright": "I coexist with the world around me.",
+      "reversed": "Unable to empathise with the world around me, I shut myself away in my individualism."
+    },
+    {
+      "id": 7,
+      "name": "The Chariot",
+      "description": "Humanity began to move through the world thanks to the wheel, the earliest ships and artificial wings: the ability to travel easily anywhere secured its victory over every danger and opened up new horizons of thought and action. Guided by the North Star, seafarers could follow unexplored routes by the light of the stars and the moon. Technology allows us to excavate mountains, build underwater tunnels and connect every continent. But convenience has a price; every shortcut exacts a tribute. Using technology does not mean becoming dependent on it, or even living for its sake.",
+      "upright": "I strive to use human-made tools without destroying the planet.",
+      "reversed": "Each new milestone, each conquest, leaves a trail of devastation behind it."
+    },
+    {
+      "id": 8,
+      "name": "Justice",
+      "description": "Justice is said to be blind, impartial. Yet equality before the law is often only a façade, the tip of the iceberg. In a finite world, the strongest win the race for resources. Even the protection of ecosystems often entails the creation of new borders and barriers, forced exoduses and the granting of land-use rights to those who do not inhabit the land. In the myth of the Metamorphoses, Narcissus is punished by the goddess of Rhamnus for failing to return love. Economic, social and climate justice also require us to return, as a human species, the love of the planet that shelters us. Raising walls, erecting barriers and isolating ourselves in an ocean destined to swallow the land will not save us from the reckoning that the twentieth card of the deck will demand of each of us.",
+      "upright": "I act fairly and do not seek shortcuts.",
+      "reversed": "I think only of myself, disregarding the sacrifices my actions and choices may impose on others and on the planet."
+    },
+    {
+      "id": 9,
+      "name": "The Hermit",
+      "description": "The Hermit represents the male figure who, aware of his own limitations and of what he embodies in our society, withdraws for a period of meditation and self-examination. Solitude becomes discovery; the hours spent away from society become a dialogue with his own thoughts. Like the carpenter bee, which builds its nest in soft wood, even decaying wood, and is solitary yet contributes to the natural cycle of pollination and life, The Hermit returns to his community after a period of contemplation and reflection as if reborn. The gift of knowledge and personal experience, shared gently rather than imposed, lies at the heart of passing ancestral wisdom from generation to generation and offers hope for a future of collaboration and coexistence.",
+      "upright": "I grow inwardly, continually becoming a better person.",
+      "reversed": "I live in individualism, selfishly placing myself above everything else."
+    },
+    {
+      "id": 10,
+      "name": "The Wheel",
+      "description": "In the collective diary that each of us helps to write, every action has a consequence. The wheel of destiny turns, alternating fortune and misfortune, progress and growth with the destruction of entire civilisations. As in the Apocalypse of Saint John, the four horsemen are the appointed executioners who punish our less worthy deeds. For every resource plundered, every living being sacrificed, every act of devastation for the sake of mere luxury and comfort, the planet reminds us of our mortality. We can dance with death, play with her, let her take us by the hand in the dance that accompanies the cycles of planet Earth, and offer our very lives as a gift to future generations. Or we can attempt to break the circle, aspiring to an immortality that takes everything in its claws.",
+      "upright": "We approach the end of our days without doing anything to change our lives.",
+      "reversed": "Aware that we are the makers of our own destiny, we try to influence fate through our actions."
+    },
+    {
+      "id": 11,
+      "name": "Strength",
+      "description": "What is strength, what is power, without control? The hardness of a synthetic diamond, the flexibility of bamboo, the memory and persistence of data stored on a hard drive. But strength without the ability to master it is merely the exercise of power, tyranny and despotism over the weak. Let the body grow while nourishing the mind. Mens sana in corpore sano. The card of Strength reminds us to train both spirit and body along parallel paths of growth and evolution. Drawing Strength in a reading can temper the authoritarian tendencies of The Hierophant and The Emperor or Empress, warding off patriarchal tendencies and recognising the primacy of reason over primordial instincts.",
+      "upright": "We find within ourselves the strength we need, aware that even a drop of water can wear away stone.",
+      "reversed": "We believe we are powerless in the face of what happens around us."
+    },
+    {
+      "id": 12,
+      "name": "The Hanged Man",
+      "description": "In the Hávamál, Odin hangs himself from the cosmic tree Yggdrasill to unveil the secrets of the runes, the source of all knowledge and power. The sacrifice of the self to attain higher states of consciousness. Every act of study, every moment devoted to self-improvement, demands sacrifice and physical and mental effort. Each new piece of learning adds layers of knowledge and trains the mind in new ways of thinking, new perspectives and visions.",
+      "upright": "We study and learn in order to evolve as individuals and as a species.",
+      "reversed": "We are blinded by ignorance and guided by a lack of awareness."
+    },
+    {
+      "id": 13,
+      "name": "Death",
+      "description": "Machines dominate the new battlefields with cold mathematical calculations and artificial reasoning. Life and death are decided by an algorithm. Remote operators or computer systems set themselves up as judges of who may survive another day. We yearn for an endless existence of flesh and mind, yet every day we invent new ways to exterminate our own species. Death accompanies us everywhere, in the safety of our homes and in modern trenches overflown by swarms of drones. To respect Death is to respect Life. And to be one with other living species.",
+      "upright": "I know that one day I will die, and I make the most of the time allotted to me.",
+      "reversed": "I fear my own death and do everything to keep it at bay, even at the expense of others."
+    },
+    {
+      "id": 14,
+      "name": "Temperance",
+      "description": "One of the difficulties astronauts face in space is the absence of gravity, the loss of a stable and permanent point of reference. Temperance is the card to turn to when we sense an imbalance in our lives, when we lose our bearings or the ground crumbles beneath our feet. Let us trust our inner selves, centring ourselves to reconnect with the here and now. And as we push off from the ground and rise, let us look upon the pale blue dot we call home.",
+      "upright": "We are in balance, or we continually strive to find our centre of gravity.",
+      "reversed": "— In this deck, this card is always drawn upright."
+    },
+    {
+      "id": 15,
+      "name": "The Devil",
+      "description": "The fifteenth card of the Major Arcana invites us to persevere in our search beyond the walls of our convictions, to experiment without inhibition, to try new courses of action, even if we fail again and again. Through the darkness of superstition, we kindle the spark, the light that allows us truly to observe rather than merely to see. Relying on reason alone, on cold and clinical science, is not necessarily the path to goodness. Let us learn like children, unafraid of trial and error, a torch in hand to illuminate the way.",
+      "upright": "We tear through the darkness of ignorance and are not afraid to make mistakes.",
+      "reversed": "Superstition and conventions dominate our lives."
+    },
+    {
+      "id": 16,
+      "name": "The Tower",
+      "description": "We witness the wonders of progress, a teeming swarm of living beings reaching every corner of the globe, planting our flags and building towers to guard our territory. The Tower of Babel does not reach towards the heavens but spreads horizontally across the entire globe, a crucible of languages, traditions, cultures, religions, ideals, dreams, ambitions and customs. We cover the earth with layers of concrete and metal, timber and worked stone, like a hive endlessly replicating itself. Social animals, we live alone in cells, each with a task, each with a path already laid out. We build digital worlds and artificial dreams, alienating ourselves from the real planet that shelters us. Once the connection is switched off, the castle collapses, leaving only rubble. Rubble upon which to build, to rediscover ourselves as living beings.",
+      "upright": "We collaborate and cooperate to build a better future.",
+      "reversed": "We build our lives driven by individualism."
+    },
+    {
+      "id": 17,
+      "name": "The Star",
+      "description": "We explore the heavens as far as the stars and, following the paths of the great cetaceans, are drawn into the depths of the sea, where we lay enormous cables to connect continents. As above, so below: time and again we surpass our own limits in the name of knowledge and progress. Aliens in our own home, we let ourselves be guided by the light that burns within and around us. We offer votive gifts in gratitude for having survived another day, so that the fire stolen from the gods may not consume us. By starlight we raise our eyes to the sky, and see ourselves.",
+      "upright": "We are guided by our dreams.",
+      "reversed": "We cannot imagine a life different from the one we lead now."
+    },
+    {
+      "id": 18,
+      "name": "The Moon",
+      "description": "In moonlight, our surroundings take on distinctive new features, a different perspective from what we see by the light of the sun. The Moon invites us to tread carefully and follow the paths lit by her faint light. What she asks of us is reverent awe: that we approach her beseechingly, on tiptoe, with respect and gentleness. The Moon has always guided humanity towards new horizons, not only on planet Earth but also beyond the clouds, far above, beyond known space. The protagonist of films, songs, poems, essays, stories and plays, the Moon embraces us with her gentle light, bringing coolness and shelter in the night.",
+      "upright": "We raise our eyes to the sky, imagining a new future.",
+      "reversed": "Fear of the unknown paralyses us."
+    },
+    {
+      "id": 19,
+      "name": "The Sun",
+      "description": "It is not easy to harness the light of the stars without risking burning like the wings of Icarus. Today the Sun means life to us, yet also the greatest risk looming over our destiny. From its heat we draw energy, both physically and through technological advances in clean energy. We cannot conceive of a world of darkness alone, a planet devoid of the life-giving energy of the stars. But we must be careful with Prometheus' gift, lest we be consumed like moths by the flame.",
+      "upright": "We draw energy from nature, in harmony with the world.",
+      "reversed": "We destroy what surrounds us to steal its energy and increase our power."
+    },
+    {
+      "id": 20,
+      "name": "Judgement",
+      "description": "The diary we began to write and fill with The Fool is now complete. Our life has reached its natural conclusion. We are the architects of our destiny, tightrope walkers of free will and interpreters of humanity's purpose on this Earth. As in Egyptian mythology, the weight of our actions will be measured against the weight of a feather, here metaphorically joined to the pen that has written the book of our existence.",
+      "upright": "We have chosen our path and pursue it with awareness.",
+      "reversed": "I fear the judgement of others, either because I am insecure or because I know that my actions have caused harm."
+    },
+    {
+      "id": 21,
+      "name": "The World",
+      "description": "The 1.5°C threshold for limiting global warming has been exceeded. The World seeks to show how our actions, however closely bound to our own existence, are compromising the entire planet and all its ecosystems. The woodworm's xylophagy is nourishment and life, survival in its most basic form: but once the bark is exhausted, the insect will move on to the frame, until the entire structure collapses and falls from the wall, leading it to seek new food. We have no other frame. We have no Planet B.",
+      "upright": "We have achieved our goals in harmony with the whole.",
+      "reversed": "Our journey comes to an end, but at a heavy price."
+    }
+  ]
+}
